@@ -1,5 +1,7 @@
 // 小工具：在 [u, y, v] 座標堆多邊形，輸出成一個帶頂點色的網格
 export const hs = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sm = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+// 隨機事件的間隔：每種事件預設 300 秒發生一次，從上一次開始的時間算起
+export const PACE = { every: 300, gap: used => Math.max(12, PACE.every - used) };
 export const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 /* eslint-disable */
 export function kit(THREE, toXD) {

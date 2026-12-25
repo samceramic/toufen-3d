@@ -5,9 +5,12 @@ import { buildStation } from './station.js';
 import { buildRail } from './rail.js';
 import { buildQiding } from './qiding.js';
 import { buildLongfeng } from './longfeng.js';
+import { buildSchools } from './schools.js';
+import { road as regRoad, nudge } from './clear.js';
 import { buildJoins, LANES } from './roadfix.js';
 import { buildYongzhen } from './yongzhen.js';
 import { buildEvents } from './portals.js';
+import { buildDowntown } from './downtown.js';
 import { buildNative } from './native.js';
 import { buildSouth, zone, onLake, WL as LAKE } from './south.js';
 import { V2, UE, RIVER, land, forest, hillLine } from './mapdata.js';
@@ -138,6 +141,8 @@ export function expandScene({ mobile, THREE, B, mat, G, put, TG, bedH: bed0, toU
   OM.yongzhen = buildYongzhen({ THREE, G, toXD, Y: OM.GY, mobile, night });
   OM.native = buildNative({ THREE, G, toXD, mobile, night });
   OM.events = buildEvents({ THREE, G, Y: 2.02, mobile, night });
-  buildJoins({ THREE, G, toXD, Y: (u, v) => OM.coastY && (u < -3400 && v > -2960 || v > 3350 && u < 5000) ? OM.coastY(u, v) : v < OB.v0 && OM.southY ? OM.southY(u, v) : v < V2 || u < U0 || u > UE || v > 350 ? OM.GY(u, v) : v > .6 ? 2.04 : bedH(u, v) }); OM.lanes = LANES;
-  const ys = (u, v, a, rx, ry, st, few) => ({ u, v, a, rx, ry, st, few, y: OM.GY(u, v) + .03 }); const bc = [[OB.u0, OB.v0], [OB.u1, OB.v0], [OB.u1, OB.v1], [OB.u0, OB.v1]].map(p => toXD(...p)); OM.bounds = { x0: Math.min(...bc.map(p => p[0])), x1: Math.max(...bc.map(p => p[0])), z0: -Math.max(...bc.map(p => p[1])), z1: -Math.min(...bc.map(p => p[1])) }; OM.OB = OB; OM.toXD = toXD; return { yards: [{ u: 345, v: -878, a: 0, rx: 18.5, ry: 18.5, st: 16, y: RM.yard + .08 }, ys(OM.sch[0] + 8, OM.sch[1], .4, 20, 19, 14), ys(OM.ms[0], OM.ms[1], .1, 22, 20, 14)], RM, OM, walk: park, decks: [RM.deck], piers: RM.piers, ground: (X, D) => { const [u, v] = toUV(X, D); if (OM.coastY && (u < -3400 && v > -2960 || v > 3350 && u < 5000)) return OM.coastY(u, v); if (v < OB.v0 && OM.southY && u > OB.u0 && u < 2600 && v > -5000) return OM.southY(u, v); return v < V2 || u < U0 || u > UE || v > V1 ? OM.GY(u, v) : bedH(u, v); } };
+  buildJoins({ THREE, G, toXD, Y: (u, v) => OM.coastY && (u < -3400 && v > -2960 || v > 3350 && u < 5000) ? OM.coastY(u, v) : v < OB.v0 && OM.southY ? OM.southY(u, v) : v < V2 || u < U0 || u > UE || v > 350 ? OM.GY(u, v) : v > .6 ? 2.04 : bedH(u, v) }); OM.lanes = LANES; OM.toXD = toXD; OM.downtown = buildDowntown({ THREE, G, toXD, OM, lanes: LANES, night, mobile });
+  // 南岸村落的房屋若壓到路，整棟移開；壓在市區側道上的鐵皮棚拿掉
+  { for (const k in RM.L) if (k !== 'water' && k !== 'zheng') regRoad(RM.L[k], RM.ROADS?.[k]?.w || 2.4); regRoad(RM.LK, 4.2); regRoad(south2, 4.6); const o = toXD(0, 0); for (const m of G('Buildings_建築').children) { if (m.name === 'Blue_Roof_Sheds' || m.name === 'Telecom_Mast') { m.visible = false; continue; } if (!/^Village_House/.test(m.name)) continue; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, w = b.max.x - b.min.x, d = b.max.z - b.min.z, [u, v] = toUV((b.min.x + b.max.x) / 2, -(b.min.z + b.max.z) / 2), TH = Math.atan2(toXD(1, 0)[1] - o[1], toXD(1, 0)[0] - o[0]), k = Math.abs(Math.cos(TH)) + Math.abs(Math.sin(TH)), q = nudge(u, v, 0, w / k, d / k, 40, .4); if (!q[0] && !q[1]) continue; const e = toXD(q[0], q[1]); m.position.x += e[0] - o[0]; m.position.z -= e[1] - o[1]; } }
+  const ys = (u, v, a, rx, ry, st, few) => ({ u, v, a, rx, ry, st, few, y: OM.GY(u, v) + .03 }); const bc = [[OB.u0, OB.v0], [OB.u1, OB.v0], [OB.u1, OB.v1], [OB.u0, OB.v1]].map(p => toXD(...p)); OM.bounds = { x0: Math.min(...bc.map(p => p[0])), x1: Math.max(...bc.map(p => p[0])), z0: -Math.max(...bc.map(p => p[1])), z1: -Math.min(...bc.map(p => p[1])) }; OM.OB = OB; OM.toXD = toXD; OM.schools = buildSchools({ THREE, G, toXD, night, Y: (u, v) => OM.coastY && (u < -3400 && v > -2960 || v > 3350 && u < 5000) ? OM.coastY(u, v) : OM.GY(u, v) }); return { yards: [...OM.schools.yards, { u: 345, v: -878, a: 0, rx: 18.5, ry: 18.5, st: 16, y: RM.yard + .08 }, ys(OM.sch[0] + 8, OM.sch[1], .4, 20, 19, 14), ys(OM.ms[0], OM.ms[1], .1, 22, 20, 14)], RM, OM, walk: park, decks: [RM.deck], piers: RM.piers, ground: (X, D) => { const [u, v] = toUV(X, D); if (OM.coastY && (u < -3400 && v > -2960 || v > 3350 && u < 5000)) return OM.coastY(u, v); if (v < OB.v0 && OM.southY && u > OB.u0 && u < 2600 && v > -5000) return OM.southY(u, v); return v < V2 || u < U0 || u > UE || v > V1 ? OM.GY(u, v) : v > .6 ? 2 : bedH(u, v); } };
 }

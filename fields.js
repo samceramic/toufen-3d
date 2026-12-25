@@ -2,7 +2,7 @@
 import { FIELDS } from './fielddata.js';
 const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, inP = (P, u, v) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > v) !== (P[j][1] > v) && u < (P[j][0] - P[i][0]) * (v - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
 const BB = P => [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))];
-const FB = FIELDS.map(([k, P]) => { let m = 0, a = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > m) { m = l; a = Math.atan2(q[1] - p[1], q[0] - p[0]); } }); return { k, P, b: BB(P), a }; }), IDX = new Map();
+export const FB = FIELDS.map(([k, P]) => { let m = 0, a = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > m) { m = l; a = Math.atan2(q[1] - p[1], q[0] - p[0]); } }); return { k, P, b: BB(P), a }; }), IDX = new Map();
 FB.forEach((f, i) => { for (let x = Math.floor(f.b[0] / 60); x <= f.b[1] / 60; x++) for (let y = Math.floor(f.b[2] / 60); y <= f.b[3] / 60; y++) { const k = x + '_' + y; (IDX.get(k) || IDX.set(k, []).get(k)).push(i); } });
 export const fieldAt = (u, v) => { for (const i of IDX.get(Math.floor(u / 60) + '_' + Math.floor(v / 60)) || []) if (inP(FB[i].P, u, v)) return FB[i]; return null; };
 const COL = { rice: '#6f9a45', rice2: '#54803c', soil: '#93805f', straw: '#b7a068', veg: '#6c7f49' };
