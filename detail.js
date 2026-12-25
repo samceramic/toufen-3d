@@ -3,7 +3,7 @@ import { DT } from './detaildata.js';
 import { WORLD as W0 } from './world.js';
 import { buildParks } from './parks.js';
 import { fqKeep } from './native.js';
-export const ZONES = [{ n: 'A', b: [2130, 2740, -900, -330] }, { n: 'B', b: [380, 780, -2200, -1740] }, { n: 'C', b: [-250, 380, -1800, -1230] }, { n: 'D', b: [-270, 430, 540, 1130] }, { n: 'E', b: [1300, 2120, 0, 620] }, { n: 'G', b: [380, 1200, 1300, 2100] }, { n: 'H', b: [240, 1750, 2100, 2790] }, { n: 'I', b: [1200, 1800, 1740, 2100] }, { n: 'J', b: [3260, 3940, -500, 150] }];
+export const ZONES = [{ n: 'A', b: [2189, 2794, -891, -322] }, { n: 'B', b: [380, 780, -2200, -1740] }, { n: 'C', b: [-250, 380, -1800, -1230] }, { n: 'D', b: [-270, 583, 525, 1138] }, { n: 'E', b: [1391, 2172, -47, 584] }, { n: 'G', b: [421, 1364, 1228, 2104] }, { n: 'H', b: [254, 1895, 2086, 2794] }, { n: 'I', b: [1337, 1954, 1709, 2091] }, { n: 'J', b: [3213, 4060, -499, 164] }];
 const inP = (P, u, v) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > v) !== (P[j][1] > v) && u < (P[j][0] - P[i][0]) * (v - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }, lerp = (a, b, t) => a + (b - a) * t, TAU = Math.PI * 2;
 export function buildDetail({ THREE, B, mat, GO, TG, toXD, TH, GY, AU, AV, nu, H, inHole, main, OB, sc, RDS, DEF, norm, addBox, addGable, addSpot, onRoad, roadDir, lamp, night, mobile, carGeo, lin, hillTree, nCV = () => false, noPark = () => false }) {
   let s0 = 7741; const R = () => { s0 = (s0 * 16807) % 2147483647; return s0 / 2147483647; }, rr = (a, b) => a + (b - a) * R(), pick = a => a[Math.floor(R() * a.length)], road = () => new B().road();

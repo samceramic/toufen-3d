@@ -1,5 +1,5 @@
 // 公園與景點：魚筌造型公園、大埤塘公園、東興橋人工溼地、下興里洗衫坑、楓林步道與慈母亭、富國街遊戲場周邊
-export const PARKS = { fish: [1429, -500], pond: [1186, -1652], wet: [[-1520, -150, 60, 20, .3], [-1440, -185, 48, 15, -.2], [-1540, -205, 40, 12, .1]], wash: [-640, -962] };
+export const PARKS = { fish: [1548, -512], pond: [1186, -1652], wet: [[-1520, -150, 60, 20, .3], [-1440, -185, 48, 15, -.2], [-1540, -205, 40, 12, .1]], wash: [-640, -962] };
 export function buildParks({ THREE, B, mat, GO, TG, toXD, TH, GY, at, fr, R, rr, pick, TR, ok, addSpot, DT, RDS, norm, onRoad, wm }) {
   const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, loops = [], sig = [];
   const slab = (b, P, w, c, dy = .1) => { for (let i = 0; i < P.length - 1; i++) { const A = P[i], C = P[i + 1], l = Math.hypot(C[0] - A[0], C[1] - A[1]) || 1, x = -(C[1] - A[1]) / l * w, z = (C[0] - A[0]) / l * w, y0 = (A[2] ?? GY(A[0], A[1])) + dy, y1 = (C[2] ?? GY(C[0], C[1])) + dy; b.quad([A[0] - x, y0, A[1] - z], [C[0] - x, y1, C[1] - z], [C[0] + x, y1, C[1] + z], [A[0] + x, y0, A[1] + z], Array.isArray(c) ? c[i % c.length] : c); } };

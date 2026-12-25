@@ -2,7 +2,7 @@
 
 用瀏覽器開的互動 3D 場景（three.js 0.170，不需要安裝或打包）。
 
-- `index.html`：頭份地圖，含竹南火車站、龍鳳漁港、永和山水庫、永貞宮、苗栗縣都會區原住民族綜合服務中心與魚筌造型公園
+- `index.html`：頭份地圖，含竹南火車站、崎頂車站與子母隧道、龍鳳漁港、永和山水庫、永貞宮、苗栗縣都會區原住民族綜合服務中心與魚筌造型公園
 - `xmas/`：新北歡樂耶誕城 2026
 - `flower/`：彰化花海 2026
 
@@ -13,6 +13,8 @@
 Settings → Pages → Branch 選 `main`、資料夾選 `/ (root)` → Save，等一兩分鐘就會出現網址。
 
 直接點兩下 `index.html` 開不起來，要經過網站（GitHub Pages 或本機伺服器，例如 `python3 -m http.server`）。
+
+網址會是 https://samceramic.github.io/toufen-3d/
 
 ## 說明
 

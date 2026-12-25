@@ -1,6 +1,6 @@
 // 苗栗縣都會區原住民族綜合服務中心與魚筌造型公園：平面依衛星圖，造型依使用者 2026/12/25 的 20 張空拍照；館內走廊與西側入口依網路照片
 // 區域座標（公尺）：原點是圓形大屋頂中心，+x 朝東、+z 朝南
-export const FQ = { u: 1354.7, v: -464.3, y: 2.0 };
+export const FQ = { u: 1446.5, v: -480.3, y: 2.0 };
 const CE = .79864, SE = .60182; export const fqUV = (x, z) => [FQ.u + CE * x - SE * z, FQ.v - SE * x - CE * z];
 const loc = (u, v) => { const a = u - FQ.u, b = v - FQ.v; return [a * CE - b * SE, -a * SE - b * CE]; };
 export const fqKeep = (u, v, m = 0) => { if (Math.abs(u - FQ.u) > 330 || Math.abs(v - FQ.v) > 330) return false; const [x, z] = loc(u, v); return x > -205 - m && x < 215 + m && z > (x < 40 ? -72 : -120) - m && z < 128 + m; };

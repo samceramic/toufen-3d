@@ -2,6 +2,8 @@
 import { buildCoast } from './coast.js';
 import { buildTown, LINES, spl } from './town.js';
 import { buildStation } from './station.js';
+import { buildRail } from './rail.js';
+import { buildQiding } from './qiding.js';
 import { buildLongfeng } from './longfeng.js';
 import { buildJoins, LANES } from './roadfix.js';
 import { buildYongzhen } from './yongzhen.js';
@@ -132,7 +134,7 @@ export function expandScene({ mobile, THREE, B, mat, G, put, TG, bedH: bed0, toU
   const OM = buildOuter({ THREE, B, mat, G, put, TG, toXD, TH: Math.atan2(toXD(1, 0)[1] - toXD(0, 0)[1], toXD(1, 0)[0] - toXD(0, 0)[0]), noise, HT, spline, ribbon, norm, pier, lamp, night, RM, mobile });
   { const s = buildSouth({ THREE, G, toXD, GY: OM.GY, mobile }); if (s) OM.southY = (u, v) => Math.max(s.Y(u, v), zone(u, v) === 'lake' && onLake(u, v) ? LAKE : -99); }
   { const c = buildCoast({ THREE, B, put, G, toXD, GY: OM.GY, southY: OM.southY, mobile, spl, lines: LINES, night }); if (c) { OM.coastY = c.Y; OM.coastStep = c.step; } }
-  { const TH = Math.atan2(toXD(1, 0)[1] - toXD(0, 0)[1], toXD(1, 0)[0] - toXD(0, 0)[0]); OM.townBuilt = buildTown({ THREE, B, G, put, toXD, TH, GY: OM.GY, mobile, night }); OM.station = buildStation({ THREE, B, G, put, mat, toXD, TH, GY: OM.GY, mobile, night }); OM.longfeng = buildLongfeng({ THREE, G, toXD, Y: (u, v) => OM.coastY ? OM.coastY(u, v) : OM.GY(u, v), mobile, night }); }
+  { const TH = Math.atan2(toXD(1, 0)[1] - toXD(0, 0)[1], toXD(1, 0)[0] - toXD(0, 0)[0]); OM.townBuilt = buildTown({ THREE, B, G, put, toXD, TH, GY: OM.GY, mobile, night }); OM.station = buildStation({ THREE, B, G, put, mat, toXD, TH, GY: OM.GY, mobile, night }); OM.rail = buildRail({ THREE, G, toXD, st: OM.station, night, mobile }); OM.qiding = buildQiding({ THREE, G, toXD, Y: (u, v) => OM.coastY ? OM.coastY(u, v) : OM.GY(u, v), st: OM.station, rail: OM.rail, night, mobile }); OM.longfeng = buildLongfeng({ THREE, G, toXD, Y: (u, v) => OM.coastY ? OM.coastY(u, v) : OM.GY(u, v), mobile, night }); }
   OM.yongzhen = buildYongzhen({ THREE, G, toXD, Y: OM.GY, mobile, night });
   OM.native = buildNative({ THREE, G, toXD, mobile, night });
   OM.events = buildEvents({ THREE, G, Y: 2.02, mobile, night });
