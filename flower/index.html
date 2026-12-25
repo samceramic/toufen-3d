@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彰化花海 2026</title>
+<meta name="claude:search" content="可以旋轉走動的 3D 模型，重現 2026 彰化縣花海：溪州公園「花在彰化」的金色飛馬、花蛋糕塔、花轉之輪與展館，以及田中望高瞭 12 公頃波斯菊花海、稻草藝術節的恐龍、稻草人、大禮盒與活動廣場、拔蘿蔔與焢窯。可空拍飛行、自動導覽、切換清晨白天傍晚。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+:root{--sky:#86bfec;--shade:#24506e;--bar:#3f6b3a;--panel:#fffdf6;--ink:#2c3a24;--btn:#fffdf6;--line:#c3cfae;--acc:#ffd23f;--accink:#4a3608;--hot:#d8336c;--note:#a8285c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:500 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--sky)}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1{position:absolute;left:18px;top:12px;margin:0;font:900 clamp(21px,3vw,32px)/1.15 "Zen Maru Gothic","Noto Sans TC",sans-serif;color:#fff;text-shadow:0 2px 14px var(--shade),0 1px 3px var(--shade);pointer-events:none;z-index:2}h1 small{display:block;font:700 15px/1.5 "Noto Sans TC",sans-serif;margin-top:3px}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;border:0;border-radius:15px;padding:2px 11px 2px 3px;min-height:28px;background:#fffffff0;color:#3a2338;font:700 14px/1.3 "Noto Sans TC",sans-serif;white-space:nowrap;box-shadow:0 2px 8px #0006}.tag b{min-width:23px;height:23px;padding:0 5px;border-radius:12px;background:var(--c,#7a4a86);color:#fff;display:grid;place-items:center;font-size:13px}.tag b:empty{min-width:9px;width:9px;height:9px;padding:0;margin-left:7px}.tag.cur{background:var(--acc);color:var(--accink)}
+.show{--c:#cf3f7c}.place{--c:#3f7f5a}.straw{--c:#a06a12}.fest{--c:#b5402e}.plaza{--c:#7a4a86}.farm{--c:#3f6fae}#pop p{margin:6px 0 10px}#pop table{border-collapse:collapse;width:100%}#pop th,#pop td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-top:1px solid var(--line)}#pop td:nth-child(2){white-space:nowrap}
+#card{position:absolute;left:16px;bottom:16px;width:min(370px,calc(100% - 92px));background:var(--panel);border-radius:16px;padding:14px 16px 14px;z-index:3;box-shadow:0 8px 30px #0007}#card h2{margin:0 74px 4px 0;min-height:32px;font:900 21px/1.3 "Zen Maru Gothic","Noto Sans TC",sans-serif}#card p{margin:0}#cm{margin-top:8px!important;font-weight:700;color:var(--note)}#cx{position:absolute;right:7px;top:7px}
+#pop{position:absolute;left:12px;bottom:12px;width:min(780px,calc(100% - 84px));max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;background:var(--panel);border-radius:16px;padding:0 16px 16px;z-index:5;box-shadow:0 8px 34px #0008}#pop header{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;z-index:1}#pop h2{margin:0;font:900 22px/1.3 "Zen Maru Gothic",sans-serif}#pop h3{margin:10px 0 6px;font-size:15px;color:var(--note)}.opts{display:flex;flex-wrap:wrap;gap:7px}.opts button{display:flex;align-items:center;gap:7px;padding-left:7px}.opts b{min-width:25px;height:25px;border-radius:13px;padding:0 5px;background:var(--c,#7a4a86);color:#fff;display:grid;place-items:center;font-size:14px}[hidden]{display:none!important}
+.opts button,#bar button,#cx,#pop header button{min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--btn);padding:6px 14px;font-weight:700}#cx,#pop header button{min-height:36px;padding:3px 12px}
+#zm{position:absolute;right:14px;bottom:16px;display:grid;gap:8px;z-index:4}#zm button{width:46px;height:46px;border-radius:14px;border:0;background:var(--panel);font:700 25px/1 sans-serif;box-shadow:0 3px 12px #0006}
+#bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:var(--bar)}#bar>div{display:flex;flex-wrap:wrap;gap:6px}#tabs button::after{content:' ▴';font-size:12px}#bar [aria-expanded=true],#bar [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}#show{background:var(--hot)!important;border-color:var(--hot)!important;color:#fff!important}
+#load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#fff;font:900 22px/1.4 "Zen Maru Gothic",sans-serif;text-align:center;background:var(--sky);z-index:9;padding:20px}#load i{width:210px;height:8px;border-radius:4px;background:#fff3;overflow:hidden}#load i::after{content:'';display:block;height:100%;width:40%;background:var(--acc);border-radius:4px;animation:l 1.2s ease-in-out infinite}@keyframes l{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media(max-width:640px){body{font-size:15px}h1{left:12px;top:8px}h1 small{font-size:13px;max-width:72vw}.tag{font-size:13px}#bar{gap:6px;padding:7px 8px}#bar>div{gap:5px}#bar button{padding:4px 10px;min-height:40px}#card{left:10px;bottom:10px;padding:11px 13px}#card h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="stage" aria-label="彰化花海 2026 3D 場景">
+<h1>彰化花海 2026<small>溪州公園花在彰化＋田中稻草藝術節，拖曳旋轉</small></h1>
+<div id="tags"></div>
+<section id="card" hidden aria-live="polite"><h2 id="ct"></h2><p id="cd"></p><p id="cm"></p><button id="cx">關閉</button></section>
+<section id="pop" hidden aria-labelledby="ph"></section>
+<div id="zm"><button id="zi" aria-label="放大">＋</button><button id="zo" aria-label="縮小">－</button></div>
+<div id="load">正在種花<i></i></div>
+</main>
+<nav id="bar" aria-label="操作"><div id="tabs"></div><div role="group" aria-label="地點"><button id="pa" aria-pressed="true">到溪州</button><button id="pb" aria-pressed="false">到田中</button></div><div><button id="show" aria-pressed="false">空拍飛行</button><button id="ev">花期活動</button></div><button id="tour" aria-pressed="false">自動導覽</button><div id="time" role="group" aria-label="時段"><button data-t="清晨" aria-pressed="false">清晨</button><button data-t="白天" aria-pressed="true">白天</button><button data-t="傍晚" aria-pressed="false">傍晚</button></div><button id="lab" aria-pressed="true">名稱</button><button id="hq" aria-pressed="true">精緻畫質</button></nav>
+<script type="module" src="scene.js"></script>
+<script>addEventListener('error',e=>{const l=document.getElementById('load');if(l)l.textContent='模型載入失敗，請重新整理一次。'},true)</script>
+</body></html>
