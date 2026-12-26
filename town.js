@@ -7,6 +7,7 @@ import { fqKeep } from './native.js';
 import { mdKeep } from './medic.js';
 import { LANES } from './roadfix.js';
 import { nudge } from './clear.js';
+const TK = v => globalThis.TK?.(v); // 分段建立，更新進度條
 export { PARKS };
 const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, lerp = (a, b, t) => a + (b - a) * t, hp = Math.hypot, Y0 = 2.5;
 const inP = (P, u, v) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > v) !== (P[j][1] > v) && u < (P[j][0] - P[i][0]) * (v - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
@@ -56,7 +57,7 @@ export function townHouses({ house, R, rr, pick, RDS, def, mobile, addR }) {
   const g = mobile ? 40 : 27; for (let v = 80; v < 3330; v += g) for (let u = -3380; u < 160; u += g) { const x = u + rr(-5, 5), y = v + rr(-5, 5); if (!inZ(x, y) || cl(x, y) !== 3 || R() < .45) continue; const a = D.get(gk(Math.floor(x / 60), Math.floor(y / 60))); if (a === undefined && R() < .75) continue; const f = R() < .1; put(x, y, a ?? .4, f ? rr(26, 44) : rr(9, 17), f ? rr(18, 28) : rr(8, 12), f ? rr(6, 10) : pick([3.6, 6.8, 6.8, 10]), f ? 'f' : 'v'); }
 }
 
-export function buildTown({ THREE, B, G, put, toXD, TH, GY, mobile, night, uT }) {
+export async function buildTown({ THREE, B, G, put, toXD, TH, GY, mobile, night, uT }) {
   const N = 'Town_竹南', GO = G(N), hs = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
   // ---------------- 巷道
   { const p = [], c = [], K = new THREE.Color(), quad = (a, b, d, e, h) => { K.set(h); for (const q of [a, b, d, a, d, e]) { const [X, D] = toXD(q[0], q[2]); p.push(X, q[1], -D); c.push(K.r, K.g, K.b); } };
@@ -65,7 +66,7 @@ export function buildTown({ THREE, B, G, put, toXD, TH, GY, mobile, night, uT })
     for (const [w, P] of STREAMS) { const Q = spl(P, 10).filter(q => inZ(q[0], q[1])); if (Q.length < 3) continue; const M = nrm(Q), e = (i, k, y) => [Q[i][0] + M[i][0] * k, GY(...Q[i]) + y, Q[i][1] + M[i][1] * k]; for (let i = 0; i < Q.length - 1; i++) { if (hp(Q[i + 1][0] - Q[i][0], Q[i + 1][1] - Q[i][1]) > 14) continue; quad(e(i, -w - 1.6, .1), e(i + 1, -w - 1.6, .1), e(i + 1, w + 1.6, .1), e(i, w + 1.6, .1), '#5f6b45'); quad(e(i, -w, .16), e(i + 1, -w, .16), e(i + 1, w, .16), e(i, w, .16), '#4f7f8a'); } }
     const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); o.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); { const n = new Float32Array(p.length); for (let i = 1; i < n.length; i += 3) n[i] = 1; o.setAttribute('normal', new THREE.BufferAttribute(n, 3)); } const m = new THREE.Mesh(o, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })); m.name = 'Town_Lanes_巷道'; m.receiveShadow = true; GO.add(m); }
   // ---------------- 鐵路：道碴、軌枕、鋼軌、電車線
-  { const b = new B().road(), ry = L => L.P.map(p => p[0] > -3400 && p[1] < 3350 ? Y0 : null), poles = [], wires = [];
+  await TK(.710); { const b = new B().road(), ry = L => L.P.map(p => p[0] > -3400 && p[1] < 3350 ? Y0 : null), poles = [], wires = [];
     LINES.forEach((L, li) => { const n0 = li ? L.s0 / 10 + 40 : 0, Q = L.P, M = L.N, pt = (i, k, y) => [Q[i][0] + M[i][0] * k, y, Q[i][1] + M[i][1] * k]; let st = li ? Q.findIndex((p, i) => i > n0 && !LINES[0].P.some(q => hp(q[0] - p[0], q[1] - p[1]) < 5)) : 0; if (li) st = Math.max(0, st - 6);
       for (let i = st; i < Q.length - 1; i++) { if (!(Q[i][0] > -3400 && Q[i][1] < 3350 && Q[i + 1][0] > -3400 && Q[i + 1][1] < 3350)) continue; const yd = Math.abs(i * 10 - L.s0) < 338, br = GY(...Q[i]) < Y0 - 2 || GY(...Q[i + 1]) < Y0 - 2; if (br) { b.quad(pt(i, -5, Y0 + .1), pt(i + 1, -5, Y0 + .1), pt(i + 1, 5, Y0 + .1), pt(i, 5, Y0 + .1), '#9a968c'); for (const s of [-5, 5]) b.quad(pt(i, s, Y0 + 1.1), pt(i + 1, s, Y0 + 1.1), pt(i + 1, s, Y0 - 1.9), pt(i, s, Y0 - 1.9), '#6f8a86'); if (i % 3 === 0) { const q = pt(i, 0, 0); b.cyl(q[0], -7, q[2], 1.6, Y0 + 5.2, '#aaa69b', '#aaa69b', 10); } } else { b.quad(pt(i, -4.6, Y0 + .1), pt(i + 1, -4.6, Y0 + .1), pt(i + 1, 4.6, Y0 + .1), pt(i, 4.6, Y0 + .1), i % 2 ? '#8b857a' : '#857f75'); for (const s of [-1, 1]) b.quad(pt(i, s * 4.6, Y0 + .1), pt(i + 1, s * 4.6, Y0 + .1), pt(i + 1, s * 6.4, Y0 - .5), pt(i, s * 6.4, Y0 - .5), '#7d776c'); }
         } });
