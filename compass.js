@@ -1,0 +1,13 @@
+// 指南針：跟著鏡頭轉，紅針永遠指北；點一下轉回正北朝上
+export function setupCompass({ THREE, box, cam, ctl, toXD, free, dirty }) {
+  // 地圖座標裡「北」的方向（依經緯度換算）
+  const [x0, d0] = toXD(0, 0), [x1, d1] = toXD(601.8, 798.6), l = Math.hypot(x1 - x0, d1 - d0), N = [(x1 - x0) / l, -(d1 - d0) / l], E = [-N[1], N[0]], R = Math.PI / 180;
+  const ring = Array.from({ length: 36 }, (_, i) => { const a = i * 10 * R, b = i % 9 === 0, r = b ? 37 : 40; return `<path d="M${50 + Math.sin(a) * r} ${50 - Math.cos(a) * r}L${50 + Math.sin(a) * 44} ${50 - Math.cos(a) * 44}" stroke="${b ? '#fff' : '#ffffff80'}" stroke-width="${b ? 2.4 : 1.2}"/>`; }).join(''), ch = ['北', '東', '南', '西'].map((t, i) => { const a = i * 90 * R; return `<g transform="translate(${50 + Math.sin(a) * 28.5} ${50 - Math.cos(a) * 28.5})"><text class="cl" text-anchor="middle" dy="4.6" font-size="13" font-weight="800" fill="${i ? '#fff' : '#ff8a78'}">${t}</text></g>`; }).join('');
+  box.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#16202cd9" stroke="#fff" stroke-width="2"/><g class="dial">${ring}${ch}<path d="M50 29L55.5 50H44.5Z" fill="#ff4a36"/><path d="M50 71L55.5 50H44.5Z" fill="#dfe5ea"/><circle cx="50" cy="50" r="3" fill="#16202c" stroke="#fff" stroke-width="1.2"/></g><path d="M50 1L55 10H45Z" fill="#ffd23a"/></svg><span></span>`;
+  const dial = box.querySelector('.dial'), cl = [...box.querySelectorAll('.cl')], tx = box.querySelector('span'), f = new THREE.Vector3(), NM = ['北', '東北', '東', '東南', '南', '西南', '西', '西北']; let last = 1e9, lt = '', turn = null;
+  const bearing = () => { f.set(0, 0, -1).applyQuaternion(cam.quaternion); if (Math.hypot(f.x, f.z) < .12) f.set(0, 1, 0).applyQuaternion(cam.quaternion); return Math.atan2(f.x * E[0] + f.z * E[1], f.x * N[0] + f.z * N[1]); };
+  box.onclick = () => { if (free()) turn = { t: 0, a: bearing(), d: 0 }; box.blur(); };
+  const step = dt => { if (turn) { if (!free()) turn = null; else { turn.t = Math.min(1, turn.t + dt / .6); const e = turn.t * turn.t * (3 - 2 * turn.t), want = turn.a * e, r = want - turn.d; turn.d = want; const o = cam.position.clone().sub(ctl.target).applyAxisAngle(cam.up, r); cam.position.copy(ctl.target).add(o); cam.lookAt(ctl.target); dirty(); if (turn.t >= 1) turn = null; } }
+    const b = bearing(); if (Math.abs(b - last) < .002) return; last = b; const g = (b / R + 360) % 360; dial.setAttribute('transform', `rotate(${(-g).toFixed(1)} 50 50)`); for (const c of cl) c.setAttribute('transform', `rotate(${g.toFixed(1)})`); const s = NM[Math.round(g / 45) % 8]; if (s !== lt) { lt = s; tx.textContent = '朝' + s; box.setAttribute('aria-label', `指南針，鏡頭朝${s}，點一下轉回朝北`); } };
+  return { step, bearing: () => (bearing() / R + 360) % 360 };
+}

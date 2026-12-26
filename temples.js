@@ -16,5 +16,7 @@ export function setupTemples({ THREE, people, OM, mobile, night }) {
       else if (e.st === 1) { e.T += dt; const h = s.V.find(v => v.k === 'hall') || p; people.face(q, h.x, h.z, dt); q.arm = 1.25; q.lean = Math.max(0, Math.sin(e.T * 1.5)) ** 3 * .42; if ((e.t -= dt) < 0) { q.arm = q.lean = 0; aim(s, e, -1); } }
       else if (e.st === 2) { if ((e.t -= dt) < 0) { if (Math.random() < busy) { if (p.k === 'gate') { const G = s.V.map((v, i) => i).filter(i => s.V[i].k === 'gate'); e.i = G[Math.floor(Math.random() * G.length)]; } [q.x, q.y, q.z] = spot(s.V[e.i]); q.on = true; aim(s, e, -1); } else e.t = 6; } }
       else { people.face(q, ...e.f, dt); q.up = e.t > 1 && e.t < 3.4 && e.f[0] > p.x + 3 ? 2.0 : 0; if ((e.t -= dt) < 0) { q.up = 0; aim(s, e, -1); } } } } };
-  return { step, sites: S };
+  // 其他景點的遊客：給世界座標換算與路點
+  const addSite = (W, name, N, k) => { const s = mk({ localToWorld: v => v.set(...W(v.x, v.y, v.z)) }, name, N, mobile ? Math.ceil(k * .6) : k); S.push(s); return s; };
+  return { step, sites: S, addSite };
 }

@@ -3,7 +3,8 @@
 export const FQ = { u: 1446.5, v: -480.3, y: 2.0 };
 const CE = .79864, SE = .60182; export const fqUV = (x, z) => [FQ.u + CE * x - SE * z, FQ.v - SE * x - CE * z];
 const loc = (u, v) => { const a = u - FQ.u, b = v - FQ.v; return [a * CE - b * SE, -a * SE - b * CE]; };
-export const fqKeep = (u, v, m = 0) => { if (Math.abs(u - FQ.u) > 330 || Math.abs(v - FQ.v) > 330) return false; const [x, z] = loc(u, v); return x > -205 - m && x < 215 + m && z > (x < 40 ? -72 : -120) - m && z < 128 + m; };
+import { siteKeep } from './sites.js';
+export const fqKeep = (u, v, m = 0) => { if (siteKeep(u, v, m)) return true; if (Math.abs(u - FQ.u) > 330 || Math.abs(v - FQ.v) > 330) return false; const [x, z] = loc(u, v); return x > -205 - m && x < 215 + m && z > (x < 40 ? -72 : -120) - m && z < 128 + m; };
 export const fqPads = () => { const o = []; for (let x = -195; x <= 210; x += 24) for (let z = (x < 40 ? -66 : -112); z <= 118; z += 24) o.push([...fqUV(x, z), FQ.y + .3, 0]); return o; };
 export function buildNative({ THREE, G, toXD, mobile, night, base = 'fq/' }) {
   const GO = G('Park_公園設施'), root = new THREE.Group(); root.name = 'Native_原民中心與魚筌公園'; { const [X, D] = toXD(FQ.u, FQ.v), [u1, v1] = fqUV(0, 10), [X1, D1] = toXD(u1, v1); root.position.set(X, FQ.y, -D); root.rotation.y = Math.atan2(X1 - X, -(D1 - D)); } GO.add(root); root.updateMatrixWorld(true);
