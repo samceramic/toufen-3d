@@ -28,7 +28,7 @@ export function setupDrone({ draw, fest, THREE, scene, cam, r, stage, groups, fa
 
   // ---------------- 高度圖：由上往下拍一次，供避障和降落使用；橋另外計算，才能從橋下飛過
   const B = { x0: -700, x1: 1360, z0: -860, z1: 1025 }, N = 2048, TOP = 140; const B2 = ext.OM.bounds; let H = null, H2 = null;
-  const scan = () => { if (H) return; const hid = ['Map_Labels_路名標示', 'School_學生活動', 'Bridge_橋樑', 'BridgeTraffic_天橋人車', 'RoadTraffic_道路人車動物', 'Farm_Machines_農機', 'Night_Market_夜市', 'Anglers_釣客', 'Cypress_Boats_划船', 'Vehicles_車輛', 'River_Life_河道生態', 'Festival_People_花海節人物'].map(k => groups[k]).filter(Boolean), was = hid.map(g => g.visible), fv = far.visible, fog = scene.fog, bg = scene.background, sh = r.shadowMap.autoUpdate, was2 = Object.values(groups).map(g => [g, g.visible]);
+  const scan = () => { if (H) return; const hid = ['Map_Labels_路名標示', 'School_學生活動', 'Bridge_橋樑', 'BridgeTraffic_天橋人車', 'RoadTraffic_道路人車動物', 'Farm_Machines_農機', 'Night_Market_夜市', 'Anglers_釣客', 'Cypress_Boats_划船', 'Vehicles_車輛', 'River_Life_河道生態', 'Festival_People_花海節人物', 'Boats_海上船隻', 'Drive_駕駛', 'People_路人'].map(k => groups[k]).filter(Boolean), was = hid.map(g => g.visible), fv = far.visible, fog = scene.fog, bg = scene.background, sh = r.shadowMap.autoUpdate, was2 = Object.values(groups).map(g => [g, g.visible]);
     was2.forEach(([g]) => g.visible = true); far.visible = craft.visible = pad.visible = false; scene.fog = null; r.shadowMap.autoUpdate = false;
     const o = new THREE.OrthographicCamera(B.x0, B.x1, -B.z0, -B.z1, 1, 200); o.position.set(0, TOP, 0); o.up.set(0, 0, -1); o.lookAt(0, 0, 0); o.updateMatrixWorld();
     hid.forEach(g => g.visible = false);
